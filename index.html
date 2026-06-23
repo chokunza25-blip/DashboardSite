@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แดชบอร์ด Excel - อุดรธานี</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="chart.umd.min.js"></script>
+  <script src="xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>แดชบอร์ดข้อมูลบ้านเช่า</h1>
+    <p>อัปโหลดไฟล์ Excel (.xlsx) แล้วดูสรุปข้อมูลพร้อมกราฟได้ทันที</p>
+  </header>
+
+  <section class="upload-box">
+    <label class="file-label" for="excelFile">เลือกไฟล์ Excel</label>
+    <input id="excelFile" type="file" accept=".xlsx,.xls" />
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="cards" id="summaryCards"></div>
+
+    <div class="filter-row">
+      <label for="provinceFilter">กรองจังหวัด</label>
+      <select id="provinceFilter" multiple>
+        <option value="">ทั้งหมดจังหวัด</option>
+      </select>
+      <button id="applyFilterButton" type="button">ตกลง</button>
+      <button id="resetFilterButton" type="button">รีเซ็ต</button>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h2>จำนวนผู้ตอบแบบสอบถามตามจังหวัด</h2>
+        <div class="scroll-container">
+          <canvas id="municipalityChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h2>จำนวนผู้ตอบแบบสอบถามตามภูมิภาค</h2>
+        <canvas id="regionChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>จำนวนผู้ตอบแบบสอบถามตามประเภทบ้านเช่า</h2>
+        <canvas id="typeChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>จำนวนผู้ตอบแบบสอบถามตามเพศ</h2>
+        <canvas id="genderChart"></canvas>
+      </div>
+      <div class="chart-card rent-wide">
+        <h2>เปรียบเทียบค่าเช่า 2568-2569 ตามจังหวัด</h2>
+        <div class="scroll-container">
+          <canvas id="rentCompareChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card rent-wide">
+        <h2>เปรียบเทียบค่าเช่า 2568-2569 ตามประเภทบ้านเช่า</h2>
+        <div class="scroll-container">
+          <canvas id="rentCompareTypeChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card map-card">
+        <h2>แผนที่ประเทศไทยตามค่าเช่าปัจจุบัน</h2>
+        <div class="map-wrapper">
+          <svg id="thailandMap" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div id="mapLegend" class="map-legend"></div>
+      </div>
+    </div>
+
+    <section class="table-section">
+      <h2>ตัวอย่างข้อมูล</h2>
+      <div class="table-wrapper">
+        <table id="dataPreview"></table>
+      </div>
+    </section>
+  </section>
+
+  <section id="message" class="info-message">
+    <strong>คำแนะนำ:</strong> หากข้อมูลยังไม่ขึ้น ให้ตรวจสอบว่าไฟล์เป็นไฟล์ Excel ที่มีแถวหัวข้อ และเปิดในรูปแบบ .xlsx
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
